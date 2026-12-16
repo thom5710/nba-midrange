@@ -1,5 +1,7 @@
 # The death of the NBA midrange
 
+![Where NBA shots disappeared and appeared, 2003-06 vs 2025-26](outputs/charts/00_headline.png)
+
 ## 1. The question
 
 In the early 2000s the long two-pointer was the most common shot in the NBA. How far has the league moved away from it, did the math justify the move, and who still takes midrange shots in 2025-26?
@@ -23,7 +25,7 @@ Every shot has court coordinates in feet. I checked them against the distance wr
    - **Midrange**: any two-pointer from 10 ft out to the arc
    - **Corner 3** and **Above-break 3**
 3. `sql/02_summaries.sql` rolls that up into shot mix and points per shot by zone and season, a then-vs-now comparison (2003-04 to 2005-06 pooled against 2025-26), and a midrange profile for every team-season.
-4. `scripts/charts.py` draws the five charts in `outputs/charts/`.
+4. `scripts/charts.py` draws the five analysis charts in `outputs/charts/`, and `scripts/headline.py` draws the summary graphic at the top of this page.
 
 Two calls I had to make:
 
@@ -55,6 +57,7 @@ pip install -r requirements.txt
 python scripts/pull_pbp.py      # about 560 MB into data/raw/ (git-ignored)
 python scripts/build.py         # builds data/nba_shots.duckdb and outputs/tables/*.csv
 python scripts/charts.py        # writes outputs/charts/*.png
+python scripts/headline.py      # writes outputs/charts/00_headline.png
 ```
 
 The summary tables in `outputs/tables/` are committed, so you can read the results without pulling the raw data.
