@@ -34,7 +34,7 @@ Two calls I had to make:
 
 ## 4. Key findings
 
-1. **The midrange lost more than half its share, and the three took all of it.** Midrange shots fell from 37% of attempts in 2003-04 to 2005-06 to 15% in 2025-26. Threes went from 20% to 42%. Shots within 10 ft of the rim barely moved (44% to 43%). The league didn't stop shooting two-pointers; it stopped shooting the long ones.
+1. **The midrange lost more than half its share, and the three took all of it.** Midrange shots fell from 37% of attempts in 2003-04 to 2005-06 to 15% in 2025-26. Threes went from 20% to 42%. Shots within 10 ft of the rim barely moved (44% to 43%).
 2. **The numbers backed the change, and still do.** A midrange shot was worth 0.79 points then and 0.86 now. A three is worth 1.07 in both periods. The midrange got more efficient as teams stopped forcing bad ones, but it's still the lowest-value shot on the floor.
 3. **Today's most midrange-heavy team takes fewer than 2003-04's lightest.** Sacramento led the league at 23% of its attempts in 2025-26. In 2003-04 the team that took the fewest, Memphis, was at 30%. Across teams in 2025-26, how much a team leans on the midrange has almost no relationship with its overall points per shot (r = 0.05). What matters is who's taking them: Oklahoma City got 1.00 points per midrange attempt, close to the value of an average three, and Shai Gilgeous-Alexander alone scored 1.11 points per shot on 508 midrange attempts.
 
