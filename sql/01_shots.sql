@@ -1,9 +1,10 @@
--- One row per regular-season field-goal attempt, 2003-04 through 2025-26.
+-- One row per regular-season field-goal attempt, 2003-04 through the current season.
 -- Court coordinates are in feet; the baskets sit at x = +/-41.75, y = 0.
 create or replace table shots as
 with games as (
     -- ESPN files the All-Star game as regular season; keep only games between
-    -- franchises that host at least 20 regular-season games that year
+    -- franchises that host at least 5 regular-season games that year (low enough
+    -- for a season in progress, high enough to drop the one-off All-Star teams)
     select season, game_id, home_team_id, away_team_id
     from read_parquet('data/raw/pbp_*.parquet', union_by_name = true)
     where season_type = 2
@@ -11,7 +12,7 @@ with games as (
 ),
 franchises as (
     select season, home_team_id as team_id
-    from games group by all having count(*) >= 20
+    from games group by all having count(*) >= 5
 ),
 nba_games as (
     select g.season, g.game_id

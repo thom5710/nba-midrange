@@ -11,9 +11,9 @@ In the early 2000s the long two-pointer was the most common shot in the NBA. How
 | | |
 |---|---|
 | Source | ESPN NBA play-by-play, published by the [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_pbp) project |
-| Seasons | 2003-04 through 2025-26, regular season only (23 seasons) |
+| Seasons | 2003-04 through 2025-26, regular season only (23 seasons), plus 2026-27 to date (383 games through December 15, 2026) |
 | Pulled | December 16, 2026 |
-| Size | 23 parquet files, about 560 MB; 4.6 million field-goal attempts after filtering |
+| Size | 24 parquet files, about 560 MB; 4.7 million field-goal attempts after filtering |
 
 Every shot has court coordinates in feet. I checked them against the distance written in the play text ("misses 24-foot three point jumper") and they agree within about 0.3 ft on average, so I used the coordinates for every season. The 2003-04 file has 1,174 of 1,189 games; every later season is complete apart from the lockout (2011-12) and COVID (2019-20, 2020-21) seasons, which were short anyway.
 
@@ -34,7 +34,7 @@ Two calls I had to make:
 
 ## 4. Key findings
 
-1. **The midrange lost more than half its share, and the three took all of it.** Midrange shots fell from 37% of attempts in 2003-04 to 2005-06 to 15% in 2025-26. Threes went from 20% to 42%. Shots within 10 ft of the rim barely moved (44% to 43%).
+1. **The midrange lost more than half its share, and the three took all of it.** Midrange shots fell from 37% of attempts in 2003-04 to 2005-06 to 15% in 2025-26. Threes went from 20% to 42%. Shots within 10 ft of the rim barely moved (44% to 43%). The 2026-27 season so far looks the same: 15% midrange and 43% threes through December 15.
 2. **The numbers backed the change, and still do.** A midrange shot was worth 0.79 points then and 0.86 now. A three is worth 1.07 in both periods. The midrange got more efficient as teams stopped forcing bad ones, but it's still the lowest-value shot on the floor.
 3. **Today's most midrange-heavy team takes fewer than 2003-04's lightest.** Sacramento led the league at 23% of its attempts in 2025-26. In 2003-04 the team that took the fewest, Memphis, was at 30%. Across teams in 2025-26, how much a team leans on the midrange has almost no relationship with its overall points per shot (r = 0.05). What matters is who's taking them: Oklahoma City got 1.00 points per midrange attempt, close to the value of an average three, and Shai Gilgeous-Alexander alone scored 1.11 points per shot on 508 midrange attempts.
 
@@ -54,7 +54,7 @@ Two calls I had to make:
 
 ```bash
 pip install -r requirements.txt
-python scripts/pull_pbp.py      # about 560 MB into data/raw/ (git-ignored)
+python scripts/pull_pbp.py      # about 560 MB into data/raw/ (git-ignored); always re-fetches the current season
 python scripts/build.py         # builds data/nba_shots.duckdb and outputs/tables/*.csv
 python scripts/charts.py        # writes outputs/charts/*.png
 python scripts/headline.py      # writes outputs/charts/00_headline.png

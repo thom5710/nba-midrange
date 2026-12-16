@@ -15,14 +15,15 @@ RAW = pathlib.Path(__file__).resolve().parents[1] / "data" / "raw"
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--first", type=int, default=2004)   # 2003-04: first near-complete season
-    p.add_argument("--last", type=int, default=2026)    # 2025-26: latest complete season
+    p.add_argument("--last", type=int, default=2027)    # 2026-27: season in progress
     p.add_argument("--force", action="store_true", help="re-download files that exist")
     args = p.parse_args()
 
     RAW.mkdir(parents=True, exist_ok=True)
     for season in range(args.first, args.last + 1):
         out = RAW / f"pbp_{season}.parquet"
-        if out.exists() and not args.force:
+        # the newest season is still being played, so always fetch it fresh
+        if out.exists() and not args.force and season != args.last:
             print(f"{season}: already have it")
             continue
         print(f"{season}: downloading")

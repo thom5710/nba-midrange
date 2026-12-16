@@ -29,6 +29,10 @@ plt.rcParams.update({
 })
 
 
+LAST_FULL = 2026   # 2025-26, the latest finished season
+NUDGE = {"Short (4-9 ft)": 6, "Midrange": -6}   # keep end labels apart when lines converge
+
+
 def season_label(s):
     return f"{s-1}-{str(s)[2:]}"
 
@@ -38,10 +42,18 @@ def zone_mix():
     fig, ax = plt.subplots(figsize=(10, 5.6))
     for zone, color, label in ZONES:
         d = z[z.zone == zone].sort_values("season")
-        ax.plot(d.season, d.share_of_fga * 100, color=color, lw=2)
+        full = d[d.season <= LAST_FULL]
+        ax.plot(full.season, full.share_of_fga * 100, color=color, lw=2)
+        # the season in progress: dotted link and an open marker
+        cur = d[d.season >= LAST_FULL]
+        if len(cur) > 1:
+            ax.plot(cur.season, cur.share_of_fga * 100, color=color, lw=1.5, ls=":")
+            ax.scatter(cur.season.iloc[-1:], cur.share_of_fga.iloc[-1:] * 100, s=28,
+                       facecolor="white", edgecolor=color, lw=1.5, zorder=3)
         end = d.iloc[-1]
         ax.annotate(f"{label}  {end.share_of_fga:.0%}", (end.season, end.share_of_fga * 100),
-                    xytext=(8, 0), textcoords="offset points", va="center", color=INK, fontsize=10)
+                    xytext=(8, NUDGE.get(label, 0)), textcoords="offset points", va="center",
+                    color=INK, fontsize=10)
     ax.set_xlim(2003.2, 2029.5)
     ax.set_ylim(0, 40)
     ticks = [2006, 2010, 2014, 2018, 2022, 2026]
@@ -50,7 +62,8 @@ def zone_mix():
     ax.spines["bottom"].set_visible(False)
     ax.set_title("The midrange went from the most common NBA shot to one of the rarest",
                  loc="left", fontsize=14, fontweight="bold", pad=24)
-    ax.text(0, 1.02, "Share of regular-season field-goal attempts by zone. Source: ESPN play-by-play via sportsdataverse.",
+    ax.text(0, 1.02, "Share of regular-season field-goal attempts by zone. Open circle = 2026-27 so far. "
+            "Source: ESPN play-by-play via sportsdataverse.",
             transform=ax.transAxes, color=INK2, fontsize=10)
     fig.savefig(CHARTS / "01_zone_mix_by_season.png")
     plt.close(fig)
@@ -123,6 +136,7 @@ def shot_maps():
 
 def team_strip():
     t = pd.read_csv(TABLES / "team_season.csv")
+    t = t[t.season <= LAST_FULL]   # finished seasons only; a partial season is too noisy per team
     fig, ax = plt.subplots(figsize=(10, 5.6))
     ax.scatter(t.season, t.mid_share * 100, s=22, color="#f47230", alpha=0.55, edgecolor="white", lw=0.6)
     low04 = t[t.season == 2004].nsmallest(1, "mid_share").iloc[0]
