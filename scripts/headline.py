@@ -83,7 +83,7 @@ def main():
 
     fig.text(0.06, 0.085, "A midrange jumper is worth 0.86 points. A three is worth 1.07.",
              color=INK, fontsize=17, va="top")
-    fig.text(0.06, 0.035, "4.6M shots, ESPN play-by-play via sportsdataverse  ·  github.com/thom5710/nba-midrange",
+    fig.text(0.06, 0.035, "4.6M shots, ESPN play-by-play via sportsdataverse  ·  github.com/percy-thomas/nba-midrange",
              color=INK2, fontsize=12.5, va="top")
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "00_headline.png", facecolor=BG, dpi=100)
